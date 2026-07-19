@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Budget Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Budget Tracker</h1>
+      <p class="subtitle">Track what comes in, what goes out, and where it goes.</p>
+      <div class="tab-group">
+        <button type="button" class="tab-btn active" data-view="personal">Personal</button>
+        <button type="button" class="tab-btn" data-view="business">Business</button>
+      </div>
+    </header>
+
+    <div id="personalView" class="view">
+      <section class="summary">
+        <div class="card income">
+          <span class="label">Income</span>
+          <span class="value" id="totalIncome">$0.00</span>
+        </div>
+        <div class="card expense">
+          <span class="label">Expenses</span>
+          <span class="value" id="totalExpense">$0.00</span>
+        </div>
+        <div class="card balance">
+          <span class="label">Balance</span>
+          <span class="value" id="totalBalance">$0.00</span>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="panel form-panel">
+          <h2>Add Transaction</h2>
+          <form id="txForm">
+            <div class="field">
+              <label for="desc">Description</label>
+              <input type="text" id="desc" placeholder="e.g. Groceries" required>
+            </div>
+            <div class="field">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn active" data-type="expense">Expense</button>
+                <button type="button" class="toggle-btn" data-type="income">Income</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category"></select>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input type="date" id="date" required>
+            </div>
+            <button type="submit" class="submit-btn">Add Transaction</button>
+          </form>
+        </div>
+
+        <div class="panel chart-panel">
+          <h2>Expenses by Category</h2>
+          <div id="chartWrap" class="chart-wrap">
+            <p class="empty-note">Add an expense to see the breakdown.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel trend-panel">
+        <h2>Monthly Expense Trend</h2>
+        <div id="trendChartWrap" class="trend-chart-wrap">
+          <p class="empty-note">Add expenses across at least two months to see a trend.</p>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Transactions</h2>
+          <select id="monthFilter"></select>
+        </div>
+        <ul id="txList" class="tx-list"></ul>
+        <p class="empty-note" id="listEmpty">No transactions yet.</p>
+      </section>
+
+      <section class="panel goals-panel">
+        <h2>Goals</h2>
+        <form id="goalForm" class="goal-form">
+          <input type="text" id="goalName" placeholder="Goal name, e.g. Emergency Fund" required>
+          <input type="number" id="goalTarget" placeholder="Target amount" step="0.01" min="0.01" required>
+          <button type="submit" class="submit-btn small">Add Goal</button>
+        </form>
+        <div id="goalList" class="goal-blocks"></div>
+        <p class="empty-note" id="goalEmpty">No goals yet. Add one to start saving toward it.</p>
+      </section>
+    </div>
+
+    <div id="businessView" class="view hidden">
+      <section class="summary">
+        <div class="card income">
+          <span class="label">Income</span>
+          <span class="value" id="bizTotalIncome">$0.00</span>
+        </div>
+        <div class="card expense">
+          <span class="label">Expenses</span>
+          <span class="value" id="bizTotalExpense">$0.00</span>
+        </div>
+        <div class="card balance">
+          <span class="label">Net</span>
+          <span class="value" id="bizTotalBalance">$0.00</span>
+        </div>
+      </section>
+
+      <section class="panel units-panel">
+        <div class="list-header">
+          <h2>Units / Properties</h2>
+          <select id="unitSelector"></select>
+        </div>
+        <form id="unitForm" class="unit-form">
+          <input type="text" id="unitName" placeholder="Unit name, e.g. 12 Elm St - Unit A" required>
+          <button type="submit" class="submit-btn small">Add Unit</button>
+        </form>
+        <div id="unitList" class="unit-blocks"></div>
+        <p class="empty-note" id="unitEmpty">No units yet. Add one to start tracking rent.</p>
+      </section>
+
+      <section class="panel rent-status-panel">
+        <div class="list-header">
+          <h2>Rent Status</h2>
+          <input type="month" id="rentMonth">
+        </div>
+        <ul id="rentStatusList" class="rent-status-list"></ul>
+        <p class="empty-note" id="rentStatusEmpty">Add a unit to see rent status here.</p>
+      </section>
+
+      <section class="main-grid">
+        <div class="panel form-panel">
+          <h2>Add Transaction</h2>
+          <form id="bizForm">
+            <div class="field">
+              <label for="bizDesc">Description</label>
+              <input type="text" id="bizDesc" placeholder="e.g. July rent" required>
+            </div>
+            <div class="field">
+              <label for="bizAmount">Amount</label>
+              <input type="number" id="bizAmount" placeholder="0.00" step="0.01" min="0.01" required>
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <div class="toggle-group">
+                <button type="button" class="toggle-btn" data-type="expense">Expense</button>
+                <button type="button" class="toggle-btn active" data-type="income">Income</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bizCategory">Category</label>
+              <select id="bizCategory"></select>
+            </div>
+            <div class="field">
+              <label for="bizUnit">Unit</label>
+              <select id="bizUnit"></select>
+            </div>
+            <div class="field">
+              <label for="bizTenant">Tenant</label>
+              <select id="bizTenant"></select>
+            </div>
+            <div class="field">
+              <label for="bizDate">Date</label>
+              <input type="date" id="bizDate" required>
+            </div>
+            <button type="submit" class="submit-btn">Add Transaction</button>
+          </form>
+        </div>
+
+        <div class="panel chart-panel">
+          <h2>Expenses by Category</h2>
+          <div id="bizChartWrap" class="chart-wrap">
+            <p class="empty-note">Add an expense to see the breakdown.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Transactions</h2>
+          <select id="bizMonthFilter"></select>
+        </div>
+        <ul id="bizTxList" class="tx-list"></ul>
+        <p class="empty-note" id="bizListEmpty">No transactions yet.</p>
+      </section>
+
+      <section class="panel goals-panel">
+        <h2>Goals</h2>
+        <form id="bizGoalForm" class="goal-form">
+          <input type="text" id="bizGoalName" placeholder="Goal name, e.g. New Roof Fund" required>
+          <input type="number" id="bizGoalTarget" placeholder="Target amount" step="0.01" min="0.01" required>
+          <button type="submit" class="submit-btn small">Add Goal</button>
+        </form>
+        <div id="bizGoalList" class="goal-blocks"></div>
+        <p class="empty-note" id="bizGoalEmpty">No goals yet. Add one to start saving toward it.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
